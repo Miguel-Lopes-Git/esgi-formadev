@@ -1,18 +1,24 @@
 /* Comportements communs : menu, panier, notifications, pages à créer. */
 (function () {
   const CLE_PANIER = "formadev-panier";
-  let memoire = [];
+  const { FORMATIONS } = window.CATALOGUE;
 
-  function lirePanier() {
+  function chargerPanier() {
     try {
       const valeur = JSON.parse(localStorage.getItem(CLE_PANIER));
-      return Array.isArray(valeur) ? valeur : memoire;
-    } catch { return memoire; }
+      return Array.isArray(valeur)
+        ? [...new Set(valeur)].filter((id) => FORMATIONS.some((f) => f.id === id))
+        : [];
+    } catch { return []; }
   }
+
+  let memoire = chargerPanier();
+  const lirePanier = () => [...memoire];
 
   function ecrirePanier(panier) {
     memoire = panier;
     try { localStorage.setItem(CLE_PANIER, JSON.stringify(panier)); } catch { /* stockage indisponible */ }
+    window.dispatchEvent(new Event("panier:change"));
   }
 
   let minuteur;
@@ -30,14 +36,20 @@
   }
 
   function ajouterAuPanier(id) {
-    const formation = window.CATALOGUE.FORMATIONS.find((f) => f.id === id);
+    const formation = FORMATIONS.find((f) => f.id === id);
     if (!formation) return;
     const panier = lirePanier();
     if (panier.includes(id)) return notifier("Cette formation est déjà dans votre panier.");
     ecrirePanier([...panier, id]);
-    majCompteur();
     notifier(`« ${formation.titre} » ajoutée au panier.`);
   }
+
+  function retirerDuPanier(id) {
+    ecrirePanier(lirePanier().filter((element) => element !== id));
+    notifier("Formation retirée du panier.");
+  }
+
+  window.Panier = { lire: lirePanier, retirer: retirerDuPanier };
 
   const menu = document.querySelector(".menu-toggle");
   const nav = document.querySelector(".nav");
@@ -65,6 +77,11 @@
     if (e.target.closest(".nav a")) fermerMenu();
   });
 
-  window.addEventListener("storage", majCompteur);
+  window.addEventListener("panier:change", majCompteur);
+  window.addEventListener("storage", (e) => {
+    if (e.key !== CLE_PANIER && e.key !== null) return;
+    memoire = chargerPanier();
+    window.dispatchEvent(new Event("panier:change"));
+  });
   majCompteur();
 })();
