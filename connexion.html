@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connexion | FormaDev</title>
+  <meta name="description" content="Formulaire de connexion FormaDev : validez votre adresse e-mail et votre mot de passe.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="index.html"><img src="assets/logo.svg" alt="FormaDev, accueil" width="110" height="28"></a>
+      <nav class="nav" id="menu" aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html#formations">Formations</a></li>
+          <li><a href="index.html#methode">Méthode</a></li>
+          <li><a href="#" data-todo="a-propos.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li class="nav__mobile-link"><a href="connexion.html" aria-current="page">Connexion</a></li>
+        </ul>
+      </nav>
+      <div class="header__actions">
+        <a class="btn btn--plain btn--sm login" href="connexion.html" aria-current="page">Connexion</a>
+        <a class="btn btn--sm" href="panier.html">Panier <span class="cart-count" data-cart-count data-testid="compteur-panier">0</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu"><img src="assets/icons/menu.svg" alt="" width="24" height="24"><span class="sr-only">Menu</span></button>
+      </div>
+    </div>
+  </header>
+  <main id="contenu" class="container">
+    <nav class="breadcrumb" aria-label="Fil d'Ariane">
+      <ol><li><a href="index.html">Accueil</a></li><li aria-current="page">Connexion</li></ol>
+    </nav>
+    <section class="page-section" aria-labelledby="titre-connexion">
+      <div class="page-heading">
+        <p class="eyebrow">Votre espace de formation</p>
+        <h1 id="titre-connexion">Connexion</h1>
+        <p class="lead">Retrouvez le chemin de votre prochaine compétence.</p>
+      </div>
+      <form class="form-panel login-panel" id="connexion-form" data-validation novalidate data-success="Les champs sont valides. La connexion à un compte n'est pas disponible sur ce site de démonstration.">
+        <h2>Vos identifiants</h2>
+        <p class="form-panel__intro">Tous les champs sont obligatoires.</p>
+        <div class="form-field">
+          <label for="connexion-email">Adresse e-mail</label>
+          <input class="input" id="connexion-email" name="email" type="email" autocomplete="username" maxlength="254" required aria-describedby="connexion-email-erreur" data-error-required="Indiquez votre adresse e-mail.">
+          <p class="field-error" id="connexion-email-erreur"></p>
+        </div>
+        <div class="form-field">
+          <label for="connexion-password">Mot de passe</label>
+          <input class="input" id="connexion-password" name="password" type="password" autocomplete="current-password" required aria-describedby="connexion-password-erreur" data-error-required="Indiquez votre mot de passe.">
+          <p class="field-error" id="connexion-password-erreur"></p>
+        </div>
+        <button class="btn btn--lg btn--block" type="submit" disabled>Se connecter</button>
+        <p class="form-msg" data-form-status role="status" aria-live="polite"></p>
+        <p class="page-note">Site de démonstration : aucune connexion réelle n'est effectuée. Vous pouvez utiliser des identifiants fictifs.</p>
+        <p class="page-note">Une question ? <a href="contact.html">Contactez-nous</a>.</p>
+        <noscript><p>Activez JavaScript pour valider les champs du formulaire.</p></noscript>
+      </form>
+    </section>
+  </main>
+  <footer class="footer on-dark">
+    <div class="container">
+      <div class="footer__grid">
+        <div><img src="assets/logo.svg" alt="FormaDev" width="141" height="36"><p>Des formations au développement, tournées vers la pratique.</p></div>
+        <nav aria-label="Catalogue"><h2>Catalogue</h2><ul><li><a href="index.html#formations">Toutes les formations</a></li><li><a href="formation.html?id=javascript-moderne">JavaScript moderne</a></li><li><a href="formation.html?id=git-github">Git et GitHub</a></li></ul></nav>
+        <nav aria-label="Aide"><h2>Aide</h2><ul><li><a href="#" data-todo="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li><li><a href="connexion.html">Mon compte</a></li></ul></nav>
+        <nav aria-label="Informations légales"><h2>Légal</h2><ul><li><a href="#" data-todo="mentions-legales.html">Mentions légales</a></li><li><a href="#" data-todo="cgv.html">Conditions de vente</a></li><li><a href="#" data-todo="accessibilite.html">Accessibilité</a></li></ul></nav>
+      </div>
+      <p class="footer__legal">&copy; 2026 Formadev. Site fictif à but pédagogique : aucune formation n'est réellement vendue.</p>
+    </div>
+  </footer>
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/formulaires.js"></script>
+</body>
+</html>
